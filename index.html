@@ -5,335 +5,198 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Selenite · Cotizador CNY → ARS</title>
   <style>
-    :root {
-      --bg-deep: #e6effa;
-      --bg-mid: #f2f6fc;
-      --bg-light: #fcfdff;
-      --card: rgba(255, 255, 255, 0.72);
-      --border: rgba(164, 188, 219, 0.52);
-      --silver: #9eb1c8;
-      --silver-soft: #d9e5f3;
-      --blue-deep: #243b59;
-      --blue-mid: #537399;
-      --blue-muted: #768fac;
-      --field-bg: rgba(235, 243, 252, 0.72);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: var(--blue-deep);
-      background:
-        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.95), transparent 44%),
-        radial-gradient(circle at 82% 8%, rgba(196, 218, 245, 0.6), transparent 48%),
-        radial-gradient(circle at 50% 95%, rgba(214, 229, 247, 0.55), transparent 50%),
-        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 52%, var(--bg-light) 100%);
+      color: #243b59;
+      background: linear-gradient(165deg, #dcebfa 0%, #eef5fc 55%, #ffffff 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
-      overflow-x: hidden;
-      position: relative;
     }
-
-    .sparkles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .sparkle {
-      position: absolute;
-      width: var(--s, 16px);
-      height: var(--s, 16px);
-      left: var(--x, 50%);
-      top: var(--y, 50%);
-      opacity: 0.65;
-      animation: twinkle var(--d, 4s) ease-in-out infinite;
-      animation-delay: var(--delay, 0s);
-    }
-
-    @keyframes twinkle {
-      0%, 100% {
-        transform: scale(0.75) rotate(0deg);
-        opacity: 0.3;
-      }
-      50% {
-        transform: scale(1.12) rotate(18deg);
-        opacity: 0.95;
-      }
-    }
-
     .card {
-      position: relative;
-      z-index: 1;
       width: 100%;
       max-width: 410px;
-      background: var(--card);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      padding: 28px 22px 24px;
-      box-shadow:
-        0 20px 50px rgba(49, 77, 112, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98);
-      overflow: hidden;
+      background: #f7faff;
+      border: 1.5px solid #b8cce3;
+      border-radius: 28px;
+      padding: 24px 20px;
+      box-shadow: 0 16px 36px rgba(49, 77, 112, 0.14);
     }
-
-    /* Halo lunar de fondo dentro de la tarjeta */
-    .moon-halo {
-      position: absolute;
-      top: -42px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(203, 223, 246, 0.35) 55%, transparent 72%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .content {
-      position: relative;
-      z-index: 1;
-    }
-
     .decor-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 6px;
     }
-
-    .butterfly {
-      width: 38px;
-      height: 34px;
-      filter: drop-shadow(0 3px 10px rgba(132, 158, 190, 0.32));
-      animation: flutter 4.4s ease-in-out infinite;
-    }
-
-    .butterfly.right {
-      transform: scaleX(-1);
-      animation-name: flutterRight;
-      animation-delay: -1.9s;
-    }
-
-    @keyframes flutter {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-4px) scale(1.03); }
-    }
-
-    @keyframes flutterRight {
-      0%, 100% { transform: scaleX(-1) translateY(0) scale(1); }
-      50% { transform: scaleX(-1) translateY(-4px) scale(1.03); }
-    }
-
-    .cat-hero {
-      width: 108px;
-      height: 92px;
-      margin: 0 auto;
-      display: block;
-      filter: drop-shadow(0 8px 18px rgba(83, 115, 153, 0.16));
-    }
-
-    .brand {
-      text-align: center;
-      margin-top: 6px;
-    }
-
+    .butterfly { width: 38px; height: 34px; }
+    .butterfly.right { transform: scaleX(-1); }
+    .cat-hero { width: 108px; height: 92px; display: block; }
+    .brand { text-align: center; margin-top: 4px; }
     .brand-eyebrow {
       font-size: 0.72rem;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: var(--blue-muted);
+      color: #6c89ab;
       font-weight: 600;
     }
-
     h1 {
-      margin: 4px 0 0;
+      margin: 4px 0 14px;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.95rem;
+      font-size: 1.9rem;
       font-weight: 400;
       letter-spacing: 0.08em;
-      color: var(--blue-deep);
+      color: #243b59;
     }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 10px auto 18px;
-      width: 140px;
-    }
-
-    .divider-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--silver), transparent);
-    }
-
     .field-wrap {
-      background: var(--field-bg);
-      border: 1px solid rgba(158, 177, 200, 0.55);
-      border-radius: 20px;
-      padding: 14px 16px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #eaf2fb;
+      border: 1px solid #b8cce3;
+      border-radius: 18px;
+      padding: 12px 14px;
     }
-
-    .field-wrap:focus-within {
-      border-color: var(--blue-mid);
-      box-shadow: 0 0 0 4px rgba(132, 166, 207, 0.2);
-    }
-
     label {
       display: flex;
       justify-content: space-between;
       font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
       font-weight: 600;
-      color: var(--blue-mid);
+      color: #4f7096;
       margin-bottom: 6px;
     }
-
-    .input-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .input-row { display: flex; align-items: center; gap: 8px; }
     .currency-tag {
-      font-weight: 600;
-      font-size: 1.05rem;
-      color: var(--blue-deep);
-      background: linear-gradient(135deg, #ffffff, #e2edf9);
-      border: 1px solid rgba(158, 177, 200, 0.6);
-      padding: 6px 11px;
-      border-radius: 12px;
+      font-weight: 700;
+      color: #243b59;
+      background: #ffffff;
+      border: 1px solid #b8cce3;
+      padding: 6px 10px;
+      border-radius: 10px;
     }
-
     input[type="number"] {
       width: 100%;
       border: none;
       background: transparent;
-      font-size: 1.55rem;
-      font-weight: 600;
-      color: var(--blue-deep);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #243b59;
       outline: none;
     }
-
     .result-box {
-      margin-top: 16px;
-      border-radius: 22px;
-      padding: 20px 16px;
-      text-align: center;
-      background: linear-gradient(145deg, #2b4566 0%, #446893 58%, #6d92bc 100%);
-      color: #ffffff;
-      box-shadow:
-        0 14px 30px rgba(43, 69, 102, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .result-box::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.14) 50%, transparent 80%);
-      pointer-events: none;
-    }
-
-    .result-label {
-      font-size: 0.74rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      opacity: 0.88;
-    }
-
-    .result-amount {
-      margin-top: 6px;
-      font-size: 2.1rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .rate-note {
-      margin-top: 6px;
-      font-size: 0.78rem;
-      letter-spacing: 0.03em;
-      opacity: 0.86;
-    }
-
-    .actions {
       margin-top: 14px;
-      display: flex;
-      gap: 10px;
+      border-radius: 20px;
+      padding: 18px 14px;
+      text-align: center;
+      background: linear-gradient(145deg, #2b4566 0%, #4b74a3 100%);
+      color: #ffffff;
     }
-
+    .result-label { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.9; }
+    .result-amount { margin-top: 4px; font-size: 2rem; font-weight: 800; }
+    .rate-note { margin-top: 6px; font-size: 0.8rem; opacity: 0.9; }
+    .actions { margin-top: 12px; display: flex; gap: 10px; }
     button {
       flex: 1;
-      border: none;
-      border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 0.88rem;
+      border: 1px solid #b8cce3;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 0.9rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
     }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    .btn-copy {
-      background: linear-gradient(135deg, #dce9f9, #f5f9ff);
-      color: var(--blue-deep);
-      border: 1px solid rgba(158, 177, 200, 0.72);
-    }
-
-    .btn-clear {
-      background: rgba(255, 255, 255, 0.65);
-      color: var(--blue-muted);
-      border: 1px solid rgba(158, 177, 200, 0.45);
-    }
-
-    .toast {
-      margin-top: 10px;
-      min-height: 20px;
-      text-align: center;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--blue-mid);
-    }
+    .btn-copy { background: #dce9f9; color: #243b59; }
+    .btn-clear { background: #ffffff; color: #5b7796; }
+    .toast { margin-top: 10px; min-height: 18px; text-align: center; font-size: 0.82rem; font-weight: 600; color: #4f7096; }
   </style>
 </head>
 <body>
-  <div class="sparkles" aria-hidden="true">
-    <svg class="sparkle" style="--x: 10%; --y: 16%; --s: 18px; --d: 3.6s; --delay: 0s;" viewBox="0 0 24 24">
-      <path fill="#f6faff" stroke="#9eb1c8" stroke-width="1" d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" />
-    </svg>
-    <svg class="sparkle" style="--x: 88%; --y: 18%; --s: 22px; --d: 4.4s; --delay: -1.3s;" viewBox="0 0 24 24">
-      <path fill="#ffffff" stroke="#a6bad1" stroke-width="1" d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" />
-    </svg>
-    <svg class="sparkle" style="--x: 15%; --y: 80%; --s: 16px; --d: 3.9s; --delay: -2.1s;" viewBox="0 0 24 24">
-      <path fill="#eaf3fc" stroke="#9eb1c8" stroke-width="1" d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" />
-    </svg>
-    <svg class="sparkle" style="--x: 84%; --y: 78%; --s: 20px; --d: 4.8s; --delay: -0.9s;" viewBox="0 0 24 24">
-      <path fill="#f2f7fd" stroke="#9eb1c8" stroke-width="1" d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" />
-    </svg>
-  </div>
-
   <main class="card">
-    <div
+    <div class="decor-top" aria-hidden="true">
+      <svg class="butterfly" viewBox="0 0 64 56">
+        <path d="M32 28 C22 8, 5 10, 8 25 C10 33, 21 34, 32 30 Z" fill="#cfe0f5" stroke="#7c94b3" stroke-width="1.4" />
+        <path d="M32 31 C22 33, 12 43, 19 49 C25 53, 30 43, 32 34 Z" fill="#cfe0f5" stroke="#7c94b3" stroke-width="1.4" />
+        <path d="M32 28 C42 8, 59 10, 56 25 C54 33, 43 34, 32 30 Z" fill="#cfe0f5" stroke="#7c94b3" stroke-width="1.4" />
+        <path d="M32 31 C42 33, 52 43, 45 49 C39 53, 34 43, 32 34 Z" fill="#cfe0f5" stroke="#7c94b3" stroke-width="1.4" />
+        <rect x="30.8" y="16" width="2.4" height="26" rx="1.2" fill="#466386" />
+      </svg>
+      <svg class="cat-hero" viewBox="0 0 120 100">
+        <path d="M78 12 A28 28 0 1 0 92 60 A23 23 0 1 1 78 12 Z" fill="#b8cce3" opacity="0.6" />
+        <path d="M27 49 L22 18 L50 33 Z" fill="#e6effa" stroke="#728eae" stroke-width="2" />
+        <path d="M93 49 L98 18 L70 33 Z" fill="#e6effa" stroke="#728eae" stroke-width="2" />
+        <ellipse cx="60" cy="58" rx="39" ry="31" fill="#e6effa" stroke="#728eae" stroke-width="2" />
+        <circle cx="44" cy="56" r="4.2" fill="#2c4463" />
+        <circle cx="76" cy="56" r="4.2" fill="#2c4463" />
+        <polygon points="60,62 56.5,66.5 63.5,66.5" fill="#8fa7c5" />
+        <path d="M53.5 70.5 Q56.8 74.5 60 69.8 Q63.2 74.5 66.5 70.5" fill="none" stroke="#537094" stroke-width="1.9" stroke-linecap="round" />
+      </svg>
+      <svg class="butterfly right" viewBox="0 0 64 56">
+        <path d="M32 28 C22 8, 5 10, 8 25 C10 33, 21 34, 32 30 Z" fill="#cfe0f5" stroke="#7c94b3" stroke-width="1.4" />
+        <path d="M32 31 C22 33, 12 43, 19 49 C25 53, 30 43, 32 34 Z" fill="#cfe0f5" stroke="#7c94b3" stroke-width="1.4" />
+        <path d="M32 28 C42 8, 59 10, 56 25 C54 33, 43 34, 32 30 Z" fill="#cfe0f5" stroke="#7c94b3" stroke-width="1.4" />
+        <path d="M32 31 C42 33, 52 43, 45 49 C39 53, 34 43, 32 34 Z" fill="#cfe0f5" stroke="#7c94b3" stroke-width="1.4" />
+        <rect x="30.8" y="16" width="2.4" height="26" rx="1.2" fill="#466386" />
+      </svg>
+    </div>
+
+    <div class="brand">
+      <div class="brand-eyebrow">Cotizador</div>
+      <h1>Selenite</h1>
+    </div>
+
+    <div class="field-wrap">
+      <label for="cnyInput"><span>Monto en yuanes</span><span>CNY / RMB</span></label>
+      <div class="input-row">
+        <span class="currency-tag">¥</span>
+        <input id="cnyInput" type="number" inputmode="decimal" min="0" step="any" placeholder="0" />
+      </div>
+    </div>
+
+    <section class="result-box" aria-live="polite">
+      <div class="result-label">Total estimado</div>
+      <div id="arsResult" class="result-amount">$0</div>
+      <div id="rateNote" class="rate-note">Referencia: 1 CNY = $255 ARS</div>
+    </section>
+
+    <div class="actions">
+      <button id="copyBtn" class="btn-copy" type="button">Copiar monto</button>
+      <button id="clearBtn" class="btn-clear" type="button">Limpiar</button>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+
+  <script>
+    const VALOR_YUAN = 255;
+    const cnyInput = document.getElementById("cnyInput");
+    const arsResult = document.getElementById("arsResult");
+    const rateNote = document.getElementById("rateNote");
+    const copyBtn = document.getElementById("copyBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const toast = document.getElementById("toast");
+
+    rateNote.textContent = `Referencia: 1 CNY = $${VALOR_YUAN.toLocaleString("es-AR")} ARS`;
+
+    function updateCalculation() {
+      const raw = parseFloat(cnyInput.value);
+      const amount = Number.isFinite(raw) && raw > 0 ? raw : 0;
+      arsResult.textContent = "$" + Math.round(amount * VALOR_YUAN).toLocaleString("es-AR");
+    }
+
+    cnyInput.addEventListener("input", updateCalculation);
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(arsResult.textContent);
+        toast.textContent = `Copiado: ${arsResult.textContent}`;
+      } catch {
+        toast.textContent = "No se pudo copiar automáticamente";
+      }
+      setTimeout(() => { toast.textContent = ""; }, 2000);
+    });
+    clearBtn.addEventListener("click", () => {
+      cnyInput.value = "";
+      toast.textContent = "";
+      updateCalculation();
+    });
+    updateCalculation();
+  </script>
+</body>
+</html>
