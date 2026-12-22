@@ -11,20 +11,47 @@
       min-height: 100vh;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       color: #243b59;
-      background: linear-gradient(165deg, #dcebfa 0%, #eef5fc 55%, #ffffff 100%);
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.96), transparent 46%),
+        radial-gradient(circle at 82% 14%, rgba(208, 224, 242, 0.55), transparent 50%),
+        linear-gradient(175deg, #e9f1fa 0%, #f5f8fc 48%, #fbfcfe 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .sparkle {
+      position: absolute;
+      width: var(--s, 18px);
+      height: var(--s, 18px);
+      left: var(--x, 50%);
+      top: var(--y, 50%);
+      opacity: 0.72;
+      animation: twinkle var(--d, 4.2s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.38; }
+      50% { transform: scale(1.12) rotate(16deg); opacity: 0.92; }
     }
     .card {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 410px;
-      background: #f7faff;
-      border: 1.5px solid #b8cce3;
-      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #cfe0f2;
+      border-radius: 30px;
       padding: 24px 20px;
-      box-shadow: 0 16px 36px rgba(49, 77, 112, 0.14);
+      box-shadow: 0 18px 42px rgba(68, 99, 138, 0.12);
     }
     .decor-top {
       display: flex;
@@ -52,8 +79,8 @@
       color: #243b59;
     }
     .field-wrap {
-      background: #eaf2fb;
-      border: 1px solid #b8cce3;
+      background: #eff5fc;
+      border: 1px solid #c5d7ec;
       border-radius: 18px;
       padding: 12px 14px;
     }
@@ -70,7 +97,7 @@
       font-weight: 700;
       color: #243b59;
       background: #ffffff;
-      border: 1px solid #b8cce3;
+      border: 1px solid #c5d7ec;
       padding: 6px 10px;
       border-radius: 10px;
     }
@@ -88,28 +115,44 @@
       border-radius: 20px;
       padding: 18px 14px;
       text-align: center;
-      background: linear-gradient(145deg, #2b4566 0%, #4b74a3 100%);
-      color: #ffffff;
+      background: linear-gradient(155deg, #dce9f8 0%, #eef5fc 60%, #ffffff 100%);
+      border: 1.5px solid #c5d7ec;
+      color: #243b59;
     }
-    .result-label { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.9; }
-    .result-amount { margin-top: 4px; font-size: 2rem; font-weight: 800; }
-    .rate-note { margin-top: 6px; font-size: 0.8rem; opacity: 0.9; }
+    .result-label { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: #5b799c; font-weight: 600; }
+    .result-amount { margin-top: 4px; font-size: 2rem; font-weight: 800; color: #1f3654; }
+    .rate-note { margin-top: 6px; font-size: 0.8rem; color: #5b799c; }
     .actions { margin-top: 12px; display: flex; gap: 10px; }
     button {
       flex: 1;
-      border: 1px solid #b8cce3;
+      border: 1px solid #c5d7ec;
       border-radius: 14px;
       padding: 11px 12px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-copy { background: #dce9f9; color: #243b59; }
+    .btn-copy { background: #e3eefb; color: #243b59; }
     .btn-clear { background: #ffffff; color: #5b7796; }
     .toast { margin-top: 10px; min-height: 18px; text-align: center; font-size: 0.82rem; font-weight: 600; color: #4f7096; }
   </style>
 </head>
 <body>
+  <div class="sparkles" aria-hidden="true">
+    <svg class="sparkle" style="--x: 14%; --y: 26%; --s: 20px; --d: 3.8s; --delay: 0s;" viewBox="0 0 24 24">
+      <path fill="#ffffff" stroke="#a6bad1" stroke-width="1.1" d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" />
+    </svg>
+    <svg class="sparkle" style="--x: 88%; --y: 28%; --s: 16px; --d: 4.5s; --delay: -1.4s;" viewBox="0 0 24 24">
+      <path fill="#f7faff" stroke="#b4c6dc" stroke-width="1.1" d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" />
+    </svg>
+    <svg class="sparkle" style="--x: 18%; --y: 74%; --s: 18px; --d: 4.1s; --delay: -2.2s;" viewBox="0 0 24 24">
+      <path fill="#ffffff" stroke="#a6bad1" stroke-width="1.1" d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" />
+    </svg>
+    <svg class="sparkle" style="--x: 84%; --y: 72%; --s: 21px; --d: 4.9s; --delay: -0.7s;" viewBox="0 0 24 24">
+      <path fill="#f7faff" stroke="#a6bad1" stroke-width="1.1" d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" />
+    </svg>
+  </div>
+
   <main class="card">
     <div class="decor-top" aria-hidden="true">
       <svg class="butterfly" viewBox="0 0 64 56">
